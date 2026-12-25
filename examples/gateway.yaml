@@ -1,0 +1,16 @@
+# Providers are tried in order. Prices are US dollars per million tokens.
+providers:
+  - kind: anthropic          # reads ANTHROPIC_API_KEY or an `ant auth login` profile
+    name: claude
+    model: claude-opus-5-5
+    price: {input: 4.0, output: 20.0}
+  - kind: ollama
+    name: local
+    model: phi4-mini
+settings:
+  deadline: 90
+  attempt_timeout: 60
+  attempts_per_provider: 2
+budget:
+  daily_usd: 5.0             # per tenant
+  tenants: {internal-tools: 20.0}

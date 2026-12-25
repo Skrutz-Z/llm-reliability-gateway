@@ -1,0 +1,9 @@
+{
+  "type": "object",
+  "properties": {
+    "category": {"enum": ["billing", "bug", "feature_request", "other"]},
+    "urgent": {"type": "boolean"}
+  },
+  "required": ["category", "urgent"],
+  "additionalProperties": false
+}
